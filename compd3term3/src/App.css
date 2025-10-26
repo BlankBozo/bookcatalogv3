@@ -36,12 +36,13 @@
   justify-content: center;
 }
 
-/* Add button column - separate from book grid, positioned between rows */
+/* Add button column - positioned at top left */
 .add-button-column {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  margin-top: 344px; /* 320px (card height) + 24px (gap) = 344px to position between first and second row */
+  align-items: flex-start;
+  margin-top: 0;
+  margin-bottom: 32px;
 }
 
 /* Book card sizing and layout */
@@ -163,6 +164,7 @@
   justify-content: center;
   gap: 8px;
   box-shadow: 0 8px 20px rgba(34, 211, 238, 0.25);
+  margin-bottom: 16px;
 }
 
 .add-card:hover {
@@ -178,6 +180,41 @@
   font-weight: 600;
 }
 
+/* Action buttons (EDIT and DELETE) */
+.action-button {
+  width: 220px;
+  height: 50px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+}
+
+.update-button {
+  background-color: #87CEEB; /* Light blue */
+}
+
+.update-button:hover {
+  background-color: #7BB3D3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.delete-button {
+  background-color: #8B0000; /* Dark red */
+}
+
+.delete-button:hover {
+  background-color: #A52A2A;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
 .app-footer {
   margin-top: 32px;
   padding-top: 16px;
@@ -190,7 +227,7 @@
 @media (max-width: 1400px) {
   .main-layout {
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 24px;
   }
   
@@ -200,7 +237,8 @@
   }
   
   .add-button-column {
-    margin-top: 340px; /* 320px (card height) + 20px (gap) = 340px */
+    margin-top: 0;
+    margin-bottom: 24px;
   }
 }
 
@@ -217,7 +255,8 @@
   }
   
   .add-button-column {
-    margin-top: 316px; /* 300px (card height) + 16px (gap) = 316px */
+    margin-top: 0;
+    margin-bottom: 24px;
   }
 }
 
@@ -234,7 +273,8 @@
   }
   
   .add-button-column {
-    margin-top: 296px; /* 280px (card height) + 16px (gap) = 296px */
+    margin-top: 0;
+    margin-bottom: 24px;
   }
 }
 

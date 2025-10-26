@@ -5,10 +5,9 @@ function AddBookModal({ isOpen, onClose, onSubmit }) {
   const [formData, setFormData] = useState({
     title: '',
     author: '',
-    publisher: '',
-    publicationYear: '',
-    language: '',
-    pages: ''
+    price: '',
+    image: '',
+    url: ''
   })
 
   const handleInputChange = (e) => {
@@ -25,10 +24,9 @@ function AddBookModal({ isOpen, onClose, onSubmit }) {
     setFormData({
       title: '',
       author: '',
-      publisher: '',
-      publicationYear: '',
-      language: '',
-      pages: ''
+      price: '',
+      image: '',
+      url: ''
     })
     onClose()
   }
@@ -37,10 +35,9 @@ function AddBookModal({ isOpen, onClose, onSubmit }) {
     setFormData({
       title: '',
       author: '',
-      publisher: '',
-      publicationYear: '',
-      language: '',
-      pages: ''
+      price: '',
+      image: '',
+      url: ''
     })
     onClose()
   }
@@ -81,49 +78,41 @@ function AddBookModal({ isOpen, onClose, onSubmit }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor="publisher">Publisher</label>
+            <label htmlFor="price">Price *</label>
             <input
               type="text"
-              id="publisher"
-              name="publisher"
-              value={formData.publisher}
+              id="price"
+              name="price"
+              value={formData.price}
               onChange={handleInputChange}
+              required
+              placeholder="$19.99"
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="publicationYear">Publication Year</label>
+            <label htmlFor="image">Book Cover Image URL *</label>
             <input
-              type="number"
-              id="publicationYear"
-              name="publicationYear"
-              value={formData.publicationYear}
+              type="url"
+              id="image"
+              name="image"
+              value={formData.image}
               onChange={handleInputChange}
-              min="1000"
-              max="2024"
+              required
+              placeholder="https://example.com/book-cover.jpg"
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="language">Language</label>
+            <label htmlFor="url">Book Details URL *</label>
             <input
-              type="text"
-              id="language"
-              name="language"
-              value={formData.language}
+              type="url"
+              id="url"
+              name="url"
+              value={formData.url}
               onChange={handleInputChange}
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="pages">Pages</label>
-            <input
-              type="number"
-              id="pages"
-              name="pages"
-              value={formData.pages}
-              onChange={handleInputChange}
-              min="1"
+              required
+              placeholder="https://example.com/book-details"
             />
           </div>
 

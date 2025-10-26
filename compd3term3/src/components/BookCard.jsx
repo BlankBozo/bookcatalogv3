@@ -1,12 +1,13 @@
 
-function BookCard({ imageSrc, title, price, detailsUrl, isSelected, onSelect, onRemove }) {
+function BookCard({ imageSrc, title, price, detailsUrl, isSelected, onSelect }) {
   const handleCardClick = () => {
     onSelect()
   }
 
-  const handleRemoveClick = (e) => {
-    e.stopPropagation()
-    onRemove()
+  const handleImageError = (e) => {
+    // Replace with a placeholder image when the original fails to load
+    e.target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDIwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjZGNkY2Ii8+CjxwYXRoIGQ9Ik0xMDAgMTIwSDgwVjE4MEgxMjBWMTIwWiIgZmlsbD0iI0NDQ0NDQyIvPgo8cGF0aCBkPSJNODAgMTQwSDEyMFYxNjBIODBWMTQwWiIgZmlsbD0iI0NDQ0NDQyIvPgo8dGV4dCB4PSIxMDAiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSIjOTk5OTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5JbWFnZSBub3QgZm91bmQ8L3RleHQ+Cjwvc3ZnPgo='
+    e.target.alt = 'Image not available'
   }
 
   return (
@@ -14,15 +15,12 @@ function BookCard({ imageSrc, title, price, detailsUrl, isSelected, onSelect, on
       className={`book-card ${isSelected ? 'selected' : ''}`}
       onClick={handleCardClick}
     >
-      <button 
-        className="remove-button"
-        onClick={handleRemoveClick}
-        aria-label="Remove book"
-        title="Remove book"
-      >
-        ×
-      </button>
-      <img src={imageSrc} alt={title} className="book-image" />
+      <img 
+        src={imageSrc} 
+        alt={title} 
+        className="book-image" 
+        onError={handleImageError}
+      />
       <div className="book-info">
         <div className="book-title" title={title}>{title}</div>
         <div className="book-price" title={price}>{price}</div>

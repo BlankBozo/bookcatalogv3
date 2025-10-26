@@ -5,8 +5,8 @@ import AddBookModal from './components/AddBookModal'
 import booksData from '../data/books.json'
 
 function App() {
-  const [books, setBooks] = useState(booksData)
-  const [selectedBooks, setSelectedBooks] = useState(new Set())
+  // Start with no books - empty array
+  const [books, setBooks] = useState([])
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   const handleAddBook = () => {
@@ -18,30 +18,29 @@ function App() {
   }
 
   const handleSubmitBook = (bookData) => {
-    // For now, just close the modal
-    // In the future, this would add the book to the list
-    console.log('New book data:', bookData)
+    // Add the new book to the list with selected property set to false
+    const newBook = {
+      ...bookData,
+      selected: false,
+      isbn13: Date.now().toString() // Generate a simple ID for new books
+    }
+    setBooks(prev => [...prev, newBook])
   }
 
   const handleBookSelect = (isbn13) => {
-    setSelectedBooks(prev => {
-      const newSelected = new Set(prev)
-      if (newSelected.has(isbn13)) {
-        newSelected.delete(isbn13)
-      } else {
-        newSelected.add(isbn13)
-      }
-      return newSelected
-    })
+    setBooks(prev => prev.map(book => ({
+      ...book,
+      selected: book.isbn13 === isbn13 ? !book.selected : false
+    })))
   }
 
-  const handleBookRemove = (isbn13) => {
-    setBooks(prev => prev.filter(book => book.isbn13 !== isbn13))
-    setSelectedBooks(prev => {
-      const newSelected = new Set(prev)
-      newSelected.delete(isbn13)
-      return newSelected
-    })
+  const handleDeleteSelected = () => {
+    setBooks(prev => prev.filter(book => !book.selected))
+  }
+
+  const handleUpdateSelected = () => {
+    // No-op for now as requested
+    console.log('Update functionality not implemented yet')
   }
 
   return (
@@ -61,6 +60,20 @@ function App() {
               <span className="add-symbol">+</span>
               <span className="add-text">Add</span>
             </button>
+            <button 
+              className="action-button update-button" 
+              aria-label="Update selected book"
+              onClick={handleUpdateSelected}
+            >
+              EDIT
+            </button>
+            <button 
+              className="action-button delete-button" 
+              aria-label="Delete selected book"
+              onClick={handleDeleteSelected}
+            >
+              DELETE
+            </button>
           </div>
           <div className="book-grid">
             {books.map((b) => (
@@ -70,9 +83,8 @@ function App() {
                 title={b.title}
                 price={b.price}
                 detailsUrl={b.url}
-                isSelected={selectedBooks.has(b.isbn13)}
+                isSelected={b.selected}
                 onSelect={() => handleBookSelect(b.isbn13)}
-                onRemove={() => handleBookRemove(b.isbn13)}
               />
             ))}
           </div>
